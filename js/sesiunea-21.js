@@ -9,7 +9,6 @@
 // Exercițiile merg unul după altul, pe aceeași pagină, deci nu comentezi nimic după ce termini.
 // La DATE DE PORNIRE, codul de sub bloc e deja scris. Console arată o linie de titlu pentru fiecare exercițiu.
 
-
 /* ===== Exercițiul 1 · GHIDAT · 6 min · Prima cerere: un eveniment de pe server =====
    CE FACI: Ceri de la server un eveniment, îi afișezi titlul în Console și vezi aceeași
      cerere în fila Network.
@@ -43,6 +42,13 @@
 
 console.log("--- Exercițiul 1 ---");
 
+// fetch("https://jsonplaceholder.typicode.com/todos/1")
+//   .then((response) => response.json())
+//   .then((eveniment) =>
+//     console.log(
+//       "Eveniment: " + eveniment.title + "Id pe server: " + eveniment.id,
+//     ),
+//   );
 
 /* ===== Exercițiul 2 · GHIDAT · 5 min · Cele trei stări ale unui Promise =====
    CE FACI: Aceeași cerere, dar acum te uiți la Promise: îl afișezi imediat, apoi când
@@ -72,7 +78,16 @@ console.log("--- Exercițiul 1 ---");
 
 console.log("--- Exercițiul 2 ---");
 
+const raspuns = fetch("https://jsonplaceholder.typicode.com/todos/1")
+  .then((response) => response.json())
+  .then((eveniment) => {
+    console.log(eveniment);
+  })
+  .catch((error) => {
+    console.log("A picat, nu mai merge: " + error);
+  });
 
+console.log(raspuns);
 /* ===== Exercițiul 3 · GHIDAT · 2 min · Butonul „Încarcă de pe server” =====
    CE FACI: Pregătești în pagină un al doilea buton, lângă „Adaugă”: cel care va aduce
      evenimentele de pe server.
@@ -90,7 +105,6 @@ console.log("--- Exercițiul 2 ---");
      „Adaugă”. */
 
 console.log("--- Exercițiul 3 ---");
-
 
 /* ===== Exercițiul 4 · GHIDAT · 4 min · Un eveniment, din datele serverului =====
    CE FACI: Serverul trimite obiecte cu title, iar lista ta are obiecte cu nume, locuri și
@@ -120,6 +134,20 @@ console.log("--- Exercițiul 3 ---");
      undefined în loc de titlu. */
 
 console.log("--- Exercițiul 4 ---");
+
+const todo = { id: 1, nume: "Ceva" };
+
+function dinTodo(todo) {
+  return {
+    id: todo.id + 100,
+    nume: todo.title,
+    locuri: 30,
+    pret: 0,
+  };
+}
+
+console.log(dinTodo(todo), todo);
+
 let evenimente = [
   { id: 1, nume: "Hackathon", locuri: 20, pret: 90 },
   { id: 2, nume: "Workshop CSS", locuri: 30, pret: 40 },
@@ -153,17 +181,30 @@ function creeazaCard(eveniment) {
     campNume.classList.add("card-input");
     campNume.value = eveniment.nume;
     card.appendChild(campNume);
-    actiuni.appendChild(creeazaButon("Salvează", "btn-edit", "salveaza", eveniment.id, () => salveaza(eveniment.id, campNume.value)));
-    actiuni.appendChild(creeazaButon("Anulează", "btn-delete", "anuleaza", eveniment.id, () => anuleaza()));
+    actiuni.appendChild(
+      creeazaButon("Salvează", "btn-edit", "salveaza", eveniment.id, () =>
+        salveaza(eveniment.id, campNume.value),
+      ),
+    );
+    actiuni.appendChild(
+      creeazaButon("Anulează", "btn-delete", "anuleaza", eveniment.id, () =>
+        anuleaza(),
+      ),
+    );
   } else {
     const titlu = document.createElement("h3");
     titlu.textContent = eveniment.nume;
     const info = document.createElement("p");
-    info.textContent = eveniment.locuri + " locuri · " + eveniment.pret + " lei";
+    info.textContent =
+      eveniment.locuri + " locuri · " + eveniment.pret + " lei";
     card.appendChild(titlu);
     card.appendChild(info);
-    actiuni.appendChild(creeazaButon("Editează", "btn-edit", "editeaza", eveniment.id));
-    actiuni.appendChild(creeazaButon("Șterge", "btn-delete", "sterge", eveniment.id));
+    actiuni.appendChild(
+      creeazaButon("Editează", "btn-edit", "editeaza", eveniment.id),
+    );
+    actiuni.appendChild(
+      creeazaButon("Șterge", "btn-delete", "sterge", eveniment.id),
+    );
   }
   card.appendChild(actiuni);
   return card;
@@ -180,7 +221,12 @@ function adauga() {
     descriere.textContent = "Scrie numele evenimentului";
     return;
   }
-  const evenimentNou = { id: urmatorulId, nume: camp.value, locuri: 30, pret: 50 };
+  const evenimentNou = {
+    id: urmatorulId,
+    nume: camp.value,
+    locuri: 30,
+    pret: 50,
+  };
   evenimente.push(evenimentNou);
   urmatorulId = urmatorulId + 1;
   descriere.textContent = "Eveniment adăugat!";
@@ -232,7 +278,6 @@ lista.addEventListener("click", (event) => {
 
 randeaza();
 
-
 /* ===== Exercițiul 5 · GHIDAT · 5 min · Funcția care cere lista =====
    CE FACI: O funcție, cereEvenimente, aduce 5 evenimente de pe server și le pune într-o
      listă globală. Încă nu le pune în pagină.
@@ -264,6 +309,17 @@ randeaza();
 
 console.log("--- Exercițiul 5 ---");
 
+let evenimenteServer = [];
+
+function cereEvenimente() {
+  fetch("https://jsonplaceholder.typicode.com/todos?_limit=5")
+    .then((response) => response.json())
+    .then((evenimente) => {
+      evenimenteServer = evenimente.map(dinTodo);
+      console.log(evenimenteServer);
+    });
+}
+cereEvenimente();
 
 /* ===== Exercițiul 6 · SINGUR · 4 min · Evenimentele de pe server, în pagină =====
    CE FACI: La click pe „Încarcă de pe server”: pagina scrie „Se încarcă…”, apoi adaugă
@@ -290,6 +346,19 @@ console.log("--- Exercițiul 5 ---");
 
 console.log("--- Exercițiul 6 ---");
 
+const butonServer = document.querySelector("#buton-server");
+function incarcaEvenimente() {
+  descriere.textContent = "Se încarcă evenimentele…";
+  cereEvenimente();
+}
+butonServer.addEventListener("click", incarcaEvenimente);
+
+evenimenteServer.forEach((element) => {
+  evenimente.push(eveniment);
+});
+
+randeaza();
+descriere.textContent = "Evenimente în listă:" + evenimente.length;
 
 /* ===== Exercițiul 7 · GHIDAT · 5 min · Aceeași cerere, cu async / await =====
    CE FACI: Rescrii prima cerere (Exercițiul 1) cu async / await: același rezultat, dar
@@ -317,6 +386,13 @@ console.log("--- Exercițiul 6 ---");
 
 console.log("--- Exercițiul 7 ---");
 
+async function aduEveniment() {
+  const raspuns = await fetch("https://jsonplaceholder.typicode.com/todos/1");
+  const eveniment = await raspuns.json();
+  console.log("Eveniment: " + eveniment.title);
+}
+
+aduEveniment();
 
 /* ===== Exercițiul 8 · GHIDAT · 6 min · POST: evenimentul nou, trimis serverului =====
    CE FACI: Când adaugi un eveniment în listă, îl trimiți și serverului, și citești ce
@@ -350,6 +426,18 @@ console.log("--- Exercițiul 7 ---");
 
 console.log("--- Exercițiul 8 ---");
 
+async function trimiteEveniment(eveniment) {
+  const raspuns = await fetch("https://jsonplaceholder.typicode.com/todos", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ title: eveniment.nume }),
+  });
+  console.log("Status: " + raspuns.status);
+  const raspunsServer = await raspuns.json();
+  console.log("Id primit de la server: " + raspunsServer.id);
+}
+// în adauga, în locul comentariului de la Exercițiul 8:
+trimiteEveniment({ nume: "Ceva" });
 
 /* ===== Exercițiul 9 · SINGUR · 2 min · DELETE: ștergi evenimentul și pe server =====
    CE FACI: Când ștergi un card, trimiți serverului o cerere de ștergere pentru același
@@ -371,6 +459,17 @@ console.log("--- Exercițiul 8 ---");
 
 console.log("--- Exercițiul 9 ---");
 
+async function stergeDePeServer(id) {
+  const response = await fetch(
+    "https://jsonplaceholder.typicode.com/todos/" + id,
+    {
+      method: "DELETE",
+    },
+  );
+  console.log("Sters, status: " + response.status);
+}
+
+stergeDePeServer(101);
 
 /* ===== Exercițiul 10 · SINGUR · 2 min · PUT: modifici evenimentul și pe server =====
    CE FACI: Când salvezi un nume nou la „Editează”, trimiți serverului noua versiune a
@@ -393,6 +492,19 @@ console.log("--- Exercițiul 9 ---");
 
 console.log("--- Exercițiul 10 ---");
 
+async function modificaPeServer(id, numeNou) {
+  const raspuns = await fetch(
+    "https://jsonplaceholder.typicode.com/todos/" + id,
+    {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ id: id, title: eveniment.nume }),
+    },
+  );
+  console.log("Modificat, status: " + raspuns.status);
+}
+// în adauga, în locul comentariului de la Exercițiul 8:
+modificaPeServer(100, "CEva");
 
 /* ===== Exercițiul 11 · SINGUR · 7 min · Caută în toate evenimentele =====
    CE FACI: Un câmp de căutare filtrează lista, iar căutarea merge în toate evenimentele:
@@ -426,6 +538,23 @@ console.log("--- Exercițiul 10 ---");
 
 console.log("--- Exercițiul 11 ---");
 
+const inputCauta = document.querySelector("#input-cauta");
+
+function randeazaFiltrate(text) {
+  const filtrate = evenimente.filter((eveniment) =>
+    eveniment.nume.toLowerCase().includes(text.toLowerCase()),
+  );
+
+  lista.innerHTML = "";
+  filtrate.forEach((eveniment) => {
+    lista.appendChild(creeazaCard(eveniment));
+  });
+  contor.textContent = filtrate.length;
+}
+
+inputCauta.addEventListener("input", () => {
+  randeazaFiltrate(inputCauta.value);
+});
 
 /* ===== TEMĂ DE ACASĂ · setTimeout, apoi evenimente fără dubluri =====
    CE FACI: Studiezi setTimeout singur, din resursele prezentării, apoi repari dublurile din
